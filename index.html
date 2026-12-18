@@ -81,79 +81,11 @@
       cursor: pointer;
     }
     .piece-img {
-      width: 88%;
-      height: 88%;
+      width: 80%;
+      height: 80%;
       object-fit: contain;
       pointer-events: none;
       z-index: 10;
-      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
-    }
-    .square.selected .piece-img {
-      transform: scale(1.08) translateY(-2px);
-    }
-    .captured-img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-      margin-right: 1px;
-    }
-    .highlight-selected {
-      position: absolute;
-      inset: 0;
-      background: rgba(250, 204, 21, 0.42);
-      pointer-events: none;
-      z-index: 5;
-    }
-    .highlight-check {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.85) 0%, rgba(239, 68, 68, 0.25) 65%, transparent 100%);
-      pointer-events: none;
-      z-index: 5;
-    }
-    .legal-dot {
-      position: absolute;
-      width: 28%;
-      height: 28%;
-      border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.35);
-      pointer-events: none;
-      z-index: 15;
-    }
-    .legal-ring {
-      position: absolute;
-      width: 84%;
-      height: 84%;
-      border-radius: 9999px;
-      border: 4px solid rgba(15, 23, 42, 0.38);
-      pointer-events: none;
-      z-index: 15;
-    }
-    .coord-label {
-      position: absolute;
-      font-size: 10px;
-      font-weight: 700;
-      pointer-events: none;
-      z-index: 6;
-      opacity: 0.85;
-    }
-    .timer-urgent {
-      background: rgba(220, 38, 38, 0.25) !important;
-      border-color: #ef4444 !important;
-      color: #fca5a5 !important;
-      animation: pulseUrgent 1s infinite;
-    }
-    @keyframes pulseUrgent {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-    .piece-fallback {
-      font-size: clamp(1.8rem, 7vw, 3.6rem);
-      line-height: 1;
-      pointer-events: none;
-      z-index: 10;
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
       transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .piece-fallback.white { color: #f8fafc; text-shadow: 0 0 2px #0f172a, 0 1px 0 #0f172a; }
