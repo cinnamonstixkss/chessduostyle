@@ -88,6 +88,75 @@
       z-index: 10;
       transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
+    .square.selected .piece-img {
+      transform: scale(1.08) translateY(-2px);
+    }
+    .captured-img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      margin-right: 1px;
+    }
+    .highlight-selected {
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 204, 21, 0.42);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .highlight-check {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.85) 0%, rgba(239, 68, 68, 0.25) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .legal-dot {
+      position: absolute;
+      width: 28%;
+      height: 28%;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.48);
+      box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.35);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .legal-ring {
+      position: absolute;
+      width: 84%;
+      height: 84%;
+      border-radius: 9999px;
+      border: 4px solid rgba(220, 38, 38, 0.72);
+      box-shadow: inset 0 0 0 2px rgba(248, 250, 252, 0.45);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .coord-label {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.92;
+    }
+    .timer-urgent {
+      background: rgba(220, 38, 38, 0.25) !important;
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+      animation: pulseUrgent 1s infinite;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .piece-fallback {
+      font-size: clamp(1.8rem, 7vw, 3.6rem);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 10;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .piece-fallback.white { color: #f8fafc; text-shadow: 0 0 2px #0f172a, 0 1px 0 #0f172a; }
     .piece-fallback.black { color: #0f172a; text-shadow: 0 0 2px #f8fafc; }
     .square.selected .piece-fallback {
@@ -299,7 +368,7 @@
         </div>
 
         <p class="text-xs text-slate-400 bg-slate-800/70 border border-slate-700/80 rounded-xl px-3 py-2 leading-relaxed">
-          Loads your own <span class="text-emerald-400 font-mono">board.png</span> and piece PNGs from this folder. Click <strong class="text-slate-200">Assets</strong> in the top bar to check which files loaded.
+          Loads your own <span class="text-emerald-400 font-mono">board.png</span> and piece PNGs from the <span class="text-emerald-400 font-mono">pieces/</span> folder. Click <strong class="text-slate-200">Assets</strong> in the top bar to check which files loaded.
         </p>
 
         <button id="startGameBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition">
@@ -315,7 +384,7 @@
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-white">Custom PNG Assets</h2>
-          <p class="text-xs text-slate-400">Place these files in the same folder as this HTML file</p>
+          <p class="text-xs text-slate-400">Place board.png here & piece PNGs inside pieces/</p>
         </div>
         <button id="closeAssetsBtn" class="text-slate-400 hover:text-white text-xl leading-none px-1">&times;</button>
       </div>
@@ -1181,17 +1250,17 @@
           }
 
           const isLight = (r + c) % 2 === 0;
-          const labelColor = isLight ? (config.theme === 'wood' ? '#8c5a32' : '#587240') : (config.theme === 'wood' ? '#ecd5b1' : '#eeeed2');
+          const labelColor = isLight ? (config.theme === 'wood' ? '#8c5a32' : '#4f6b39') : (config.theme === 'wood' ? '#f3e1c3' : '#f4f4df');
           if (vc === 0) {
             const rl = document.createElement('span');
-            rl.className = 'coord-label top-0.5 left-1';
+            rl.className = 'coord-label top-1 left-1.5';
             rl.style.color = labelColor;
             rl.textContent = 8 - r;
             sq.appendChild(rl);
           }
           if (vr === 7) {
             const fl = document.createElement('span');
-            fl.className = 'coord-label bottom-0.5 right-1';
+            fl.className = 'coord-label bottom-1 right-1.5';
             fl.style.color = labelColor;
             fl.textContent = FILES[c];
             sq.appendChild(fl);
@@ -1200,7 +1269,8 @@
           const lm = legalMoves.find(m => m.toR === r && m.toC === c);
           if (lm) {
             const dot = document.createElement('div');
-            dot.className = (lm.capture || p) ? 'legal-ring' : 'legal-dot';
+            const isCaptureMove = Boolean(lm.capture || lm.enPassant || p);
+            dot.className = isCaptureMove ? 'legal-ring' : 'legal-dot';
             sq.appendChild(dot);
           }
 
